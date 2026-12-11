@@ -14,6 +14,9 @@ Browser tidak bisa mengambil video langsung dari platform-platform tersebut kare
 2. Buka **Settings → Pages**. Pada *Source* pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
 3. Situs akan tayang di `https://namaanda.github.io/unduhin/`.
 
+## Tombol "Unduh Helper"
+`unduhin-helper.zip` adalah paket siap pakai yang diunduh lewat tombol di halaman. Isinya folder `helper` plus salinan tampilan, supaya alamat cadangan `http://127.0.0.1:8899` tetap jalan. Jika Anda mengubah file di folder `helper`, buat ulang ZIP ini. Di github.io, halaman juga menampilkan tautan cadangan ke ZIP seluruh repo (branch `main`).
+
 ## Menjalankan helper (sekali per sesi)
 1. Pasang **Python 3.9+** (Windows: centang *Add Python to PATH*).
 2. (Disarankan) Pasang **ffmpeg** agar bisa memilih 1080p ke atas dan MP3.
@@ -31,6 +34,15 @@ Opsi helper: `--port 8899`, `--folder "D:\Video"`, `--origin https://domain-lain
 
 **Jika suatu situs gagal**, perbarui yt-dlp, karena platform sering berubah: jalankan ulang skrip start (otomatis memperbarui), atau `python -m pip install -U yt-dlp`.
 
+## Helper menyala otomatis (opsional)
+Supaya tidak perlu membuka helper setiap kali, jalankan **sekali** skrip autostart. Helper akan berjalan tersembunyi (tanpa jendela) setiap kali Anda login, dan memperbarui yt-dlp sendiri saat menyala.
+- **Windows:** klik dua kali `helper/autostart-windows.bat`. Matikan dengan `helper/autostart-off-windows.bat`. Log: `%USERPROFILE%\.unduhin-helper.log`.
+- **macOS / Linux:** `sh helper/autostart-mac-linux.sh`. Matikan dengan `sh helper/autostart-mac-linux.sh off`.
+  - macOS memakai LaunchAgent. File disimpan ke `~/Unduhin`, karena macOS membatasi akses program latar belakang ke folder Downloads. Log: `~/Library/Logs/unduhin-helper.log`.
+  - Linux memakai layanan systemd pengguna, atau autostart desktop jika systemd tidak tersedia.
+
+Skrip akan menanyakan alamat situs Anda (misalnya `https://namaanda.github.io/unduhin/`). **Sebaiknya diisi**: helper lalu hanya melayani situs Anda dan localhost, bukan semua situs `*.github.io`. Ini penting karena helper akan menyala terus. Jika folder helper dipindah, jalankan skrip autostart lagi.
+
 ## Keamanan
 - Helper hanya mendengarkan di `127.0.0.1`, jadi tidak bisa diakses dari komputer lain.
 - Hanya menerima link dari 5 platform yang didukung, dan hanya melayani permintaan dari halaman `*.github.io` atau `localhost`.
@@ -42,7 +54,7 @@ Proyek ini untuk keperluan belajar. Unduh hanya video milik Anda sendiri, video 
 ---
 
 ## English
- 
+
 Download videos from **YouTube, TikTok, Instagram, VK and Facebook** for learning. The interface is bilingual: use the **ID / EN** switch in the top-right corner (your choice is remembered).
 
 - The **interface** (`index.html`, `style.css`, `app.js`, `i18n.js`) is hosted on GitHub Pages.
@@ -50,6 +62,6 @@ Download videos from **YouTube, TikTok, Instagram, VK and Facebook** for learnin
 
 **Deploy:** create a repo, upload every file (including `.nojekyll` and `helper/`), then **Settings → Pages → Deploy from a branch → `main` / root → Save**.
 
-**Run the helper:** install Python 3.9+ (and ideally ffmpeg for 1080p+ and MP3), then double-click `helper/start-windows.bat` on Windows or run `sh helper/start-mac-linux.sh` on macOS/Linux. Keep the window open. Files are saved to `Downloads/Unduhin` (`--folder` to change). If Chrome asks to allow local network access, choose Allow. If it still won't connect (e.g. Safari), open `http://127.0.0.1:8899`. Phones are not supported.
+**Run the helper:** install Python 3.9+ (and ideally ffmpeg for 1080p+ and MP3), then double-click `helper/start-windows.bat` on Windows or run `sh helper/start-mac-linux.sh` on macOS/Linux. Keep the window open. To start it automatically at every login (hidden, no window), run `helper/autostart-windows.bat` once on Windows (turn off with `autostart-off-windows.bat`) or `sh helper/autostart-mac-linux.sh` on macOS/Linux (`… off` to turn off). Enter your site address when asked so the always-on helper only serves your site. Files are saved to `Downloads/Unduhin` (`--folder` to change). If Chrome asks to allow local network access, choose Allow. If it still won't connect (e.g. Safari), open `http://127.0.0.1:8899`. Phones are not supported.
 
 **Use responsibly:** only download your own videos, freely licensed videos, or videos whose owner allows it. Don't re-upload or sell others' content, and follow each platform's terms. Private or login-only videos are not supported.

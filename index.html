@@ -70,14 +70,25 @@
     <ol>
       <li data-i18n="s1">Pasang <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python 3.9+</a>. Di Windows, centang <i>Add Python to PATH</i> saat instalasi.</li>
       <li data-i18n="s2">Opsional tapi disarankan: pasang <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener">ffmpeg</a> agar bisa memilih 1080p ke atas dan MP3.</li>
-      <li><span data-i18n="s3">Unduh folder <code>helper</code> dari repo ini (atau seluruh repo sebagai ZIP), lalu jalankan:</span>
+      <li><span data-i18n="s3">Unduh paket helper, ekstrak ZIP-nya, lalu jalankan:</span>
+        <div class="dlrow">
+          <a id="helperZip" class="btn" href="unduhin-helper.zip" download>⬇ <span data-i18n="dlHelper">Unduh Helper (ZIP)</span></a>
+          <a id="ghZip" class="small" href="#" hidden data-i18n="dlRepo">atau unduh seluruh repo dari GitHub</a>
+        </div>
         <ul>
           <li><span data-i18n="s3win">Windows: klik dua kali</span> <code>helper/start-windows.bat</code></li>
-          <li><span data-i18n="s3mac">macOS / Linux: buka Terminal di folder itu, lalu</span> <code>sh start-mac-linux.sh</code></li>
+          <li><span data-i18n="s3mac">macOS / Linux: buka Terminal di folder itu, lalu</span> <code>sh helper/start-mac-linux.sh</code></li>
         </ul>
       </li>
       <li data-i18n="s4">Biarkan jendela helper terbuka, lalu klik <b>Periksa lagi</b>.</li>
     </ol>
+    <div class="auto">
+      <p data-i18n="autoP"><b>Ingin helper menyala otomatis?</b> Jalankan sekali skrip autostart. Helper akan berjalan tersembunyi setiap kali Anda login, tanpa jendela.</p>
+      <ul>
+        <li><span data-i18n="autoWin">Windows: klik dua kali</span> <code>helper/autostart-windows.bat</code> <span class="muted" data-i18n="autoOff">(matikan:</span> <code>autostart-off-windows.bat</code>)</li>
+        <li><span data-i18n="autoMac">macOS / Linux:</span> <code>sh helper/autostart-mac-linux.sh</code> <span class="muted" data-i18n="autoOff">(matikan:</span> <code>… off</code>)</li>
+      </ul>
+    </div>
     <button id="recheck" class="ghost" data-i18n="recheck">Periksa lagi</button>
     <p class="small muted" data-i18n="safari">Kalau sudah berjalan tapi tetap tidak terhubung (biasanya di Safari), buka <a href="http://127.0.0.1:8899/" target="_blank" rel="noopener">http://127.0.0.1:8899</a>. Helper juga menyajikan halaman ini secara lokal.</p>
     <p class="small muted" data-i18n="phone">Di HP, helper tidak bisa dijalankan. Gunakan dari laptop atau PC.</p>

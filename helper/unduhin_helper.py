@@ -7,6 +7,7 @@ Halaman web memanggil helper ini lewat http://127.0.0.1:8899.
 
 Jalankan:  python unduhin_helper.py
 Opsi:      --port 8899  --folder "~/Downloads/Unduhin"  --origin https://namaanda.github.io
+           --only   (hanya izinkan --origin + localhost; dipakai oleh skrip autostart)
 """
 import argparse
 import json
@@ -21,7 +22,19 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
+LOG_FILE = Path.home() / ".unduhin-helper.log"
+
+# Saat berjalan tanpa jendela (pythonw / autostart) tidak ada konsol: tulis ke file log.
+if sys.stdout is None or sys.stderr is None:
+    _log = open(LOG_FILE, "a", encoding="utf-8", buffering=1)
+    sys.stdout = sys.stdout or _log
+    sys.stderr = sys.stderr or _log
+
+# Autostart (launchd/systemd) memakai PATH minimal; tambahkan lokasi umum ffmpeg.
+for _d in ("/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/snap/bin"):
+    if os.path.isdir(_d) and _d not in os.environ.get("PATH", "").split(os.pathsep):
+        os.environ["PATH"] = os.environ.get("PATH", "") + os.pathsep + _d
 
 try:
     import yt_dlp
@@ -190,6 +203,7 @@ def run_job(job_id, url, choice, folder):
 class Handler(BaseHTTPRequestHandler):
     server_version = "UnduhinHelper/" + VERSION
     allowed_origins = set()
+    only_listed = False
 
     def log_message(self, fmt, *args):
         pass
@@ -202,7 +216,9 @@ class Handler(BaseHTTPRequestHandler):
         if o in self.allowed_origins:
             return True
         host = urlparse(o).hostname or ""
-        return host.endswith(".github.io") or host in ("localhost", "127.0.0.1")
+        if host in ("localhost", "127.0.0.1"):
+            return True
+        return host.endswith(".github.io") and not self.only_listed
 
     def _cors(self):
         o = self.headers.get("Origin")
@@ -313,15 +329,30 @@ def main():
     ap.add_argument("--port", type=int, default=8899)
     ap.add_argument("--folder", default=str(Path.home() / "Downloads" / "Unduhin"))
     ap.add_argument("--origin", action="append", default=[], help="Origin halaman tambahan yang diizinkan")
+    ap.add_argument("--only", action="store_true", help="Hanya izinkan --origin dan localhost (bukan semua *.github.io)")
     a = ap.parse_args()
     folder = os.path.expanduser(a.folder)
     os.makedirs(folder, exist_ok=True)
-    Handler.allowed_origins = set(a.origin)
-    srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    # terima juga alamat lengkap (https://nama.github.io/unduhin/) -> https://nama.github.io
+    Handler.allowed_origins = set()
+    for o in a.origin:
+        o = o.strip()
+        if "://" not in o:
+            o = "https://" + o
+        pu = urlparse(o)
+        if pu.scheme and pu.netloc:
+            Handler.allowed_origins.add(f"{pu.scheme}://{pu.netloc}".lower())
+    Handler.only_listed = a.only and bool(a.origin)
+    try:
+        srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    except OSError:
+        print(f"Port {a.port} sudah dipakai — helper mungkin sudah berjalan. / Port in use — helper is probably already running.")
+        return
     srv.folder = folder
     print(f"Unduhin Helper {VERSION} berjalan / running at http://127.0.0.1:{a.port}")
     print(f"yt-dlp {yt_dlp.version.__version__} · ffmpeg: {'ada / found' if HAS_FFMPEG else 'TIDAK ADA / NOT FOUND (kualitas & MP3 terbatas / limited quality & no MP3)'}")
     print(f"Folder unduhan / Download folder: {folder}")
+    print("Halaman yang diizinkan / Allowed pages: " + (", ".join(sorted(Handler.allowed_origins)) if Handler.only_listed else "*.github.io, localhost" + (", " + ", ".join(sorted(Handler.allowed_origins)) if Handler.allowed_origins else "")))
     print("Biarkan jendela ini terbuka. Ctrl+C untuk berhenti. / Keep this window open. Press Ctrl+C to stop.")
     try:
         srv.serve_forever()

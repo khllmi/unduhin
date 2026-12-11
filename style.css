@@ -52,3 +52,5 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:.92em}
 .lang button:hover{color:var(--ink);background:transparent}
 .lang button[aria-pressed="true"]{background:var(--brand);color:#fff}
 @media (max-width:420px){.status>span{display:none}.status{padding:6px}}
+.auto{margin:14px 0;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px dashed var(--line)}.auto p{margin:0 0 6px}.auto ul{margin:0;padding-left:20px}.auto li{margin:3px 0}
+.dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px 0 8px}.dlrow .btn{padding:9px 16px}

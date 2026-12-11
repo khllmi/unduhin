@@ -193,6 +193,18 @@ function setProg(p, t) {
   $('ptext').textContent = typeof t === 'function' ? t() : t;
 }
 
+/* tautan cadangan: ZIP seluruh repo langsung dari GitHub (hanya saat di *.github.io) */
+(function () {
+  const h = location.hostname;
+  if (!h.endsWith('.github.io')) return;
+  const owner = h.split('.')[0];
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  const repo = seg && !seg.includes('.') ? seg : h;
+  const a = $('ghZip');
+  a.href = `https://github.com/${owner}/${repo}/archive/refs/heads/main.zip`;
+  a.hidden = false;
+})();
+
 applyLang(LANG);
 checkHelper();
 setInterval(() => { if (!helper) checkHelper(); }, 5000);
