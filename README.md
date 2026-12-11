@@ -42,7 +42,7 @@ Proyek ini untuk keperluan belajar. Unduh hanya video milik Anda sendiri, video 
 ---
 
 ## English
-
+ 
 Download videos from **YouTube, TikTok, Instagram, VK and Facebook** for learning. The interface is bilingual: use the **ID / EN** switch in the top-right corner (your choice is remembered).
 
 - The **interface** (`index.html`, `style.css`, `app.js`, `i18n.js`) is hosted on GitHub Pages.
