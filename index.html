@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unduhin — Unduh video untuk belajar</title>
+<meta name="description" content="Unduh video dari YouTube, TikTok, Instagram, VK, dan Facebook untuk keperluan belajar. / Download videos from YouTube, TikTok, Instagram, VK and Facebook for learning.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="i18n.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28"> Unduhin</a>
+    <div class="right">
+      <span id="status" class="status off" data-i18n-title="statusTitle"><i></i><span data-i18n="checking">Memeriksa helper…</span></span>
+      <div class="lang" role="group" aria-label="Bahasa / Language">
+        <button type="button" data-lang="id" aria-pressed="true" title="Bahasa Indonesia">ID</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">Unduh video untuk belajar</h1>
+    <p data-i18n="lead">Tempel link dari YouTube, TikTok, Instagram, VK, atau Facebook. Video diunduh oleh helper di komputer Anda sendiri, bukan oleh server pihak lain.</p>
+    <div class="chips" data-i18n-aria="platforms">
+      <span data-p="youtube">YouTube</span><span data-p="tiktok">TikTok</span><span data-p="instagram">Instagram</span><span data-p="vk">VK</span><span data-p="facebook">Facebook</span>
+    </div>
+    <form id="form" class="search" autocomplete="off">
+      <input id="url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" required data-i18n-aria="urlLabel">
+      <button type="button" id="paste" class="ghost" data-i18n="paste" data-i18n-title="pasteTitle">Tempel</button>
+      <button type="submit" id="go" data-i18n="check">Cek video</button>
+    </form>
+    <p id="msg" class="msg" role="status" hidden></p>
+  </section>
+
+  <section id="result" class="card" hidden>
+    <div class="media">
+      <img id="thumb" alt="" referrerpolicy="no-referrer">
+      <div class="meta">
+        <span id="plat" class="tag"></span>
+        <h2 id="title"></h2>
+        <p id="sub" class="muted"></p>
+        <label class="lbl" for="choice" data-i18n="chooseFormat">Pilih format</label>
+        <div class="row">
+          <select id="choice"></select>
+          <button id="dl" data-i18n="download">Unduh</button>
+        </div>
+        <p id="ffnote" class="muted small" hidden data-i18n="ffnote">ffmpeg tidak terdeteksi, jadi resolusi tertinggi dan MP3 tidak tersedia. Lihat panduan untuk memasangnya.</p>
+      </div>
+    </div>
+    <div id="prog" class="prog" hidden>
+      <div class="pbar"><span id="pfill"></span></div>
+      <p id="ptext" class="small muted"></p>
+    </div>
+    <div id="done" class="done" hidden>
+      <p>✅ <span data-i18n="doneLabel">Selesai:</span> <b id="fname"></b> <span id="fsize" class="muted"></span></p>
+      <p class="small muted"><span data-i18n="savedIn">File juga sudah tersimpan di folder</span> <code id="folder"></code>.</p>
+      <a id="save" class="btn" href="#" data-i18n="saveBtn">Simpan ke perangkat</a>
+    </div>
+  </section>
+
+  <section id="setup" class="card setup" hidden>
+    <h2 data-i18n="setupH">Helper belum berjalan</h2>
+    <p data-i18n="setupP">Halaman ini butuh <b>Unduhin Helper</b>, program kecil yang berjalan di komputer Anda (Windows, macOS, atau Linux). Pasang sekali saja:</p>
+    <ol>
+      <li data-i18n="s1">Pasang <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Python 3.9+</a>. Di Windows, centang <i>Add Python to PATH</i> saat instalasi.</li>
+      <li data-i18n="s2">Opsional tapi disarankan: pasang <a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener">ffmpeg</a> agar bisa memilih 1080p ke atas dan MP3.</li>
+      <li><span data-i18n="s3">Unduh folder <code>helper</code> dari repo ini (atau seluruh repo sebagai ZIP), lalu jalankan:</span>
+        <ul>
+          <li><span data-i18n="s3win">Windows: klik dua kali</span> <code>helper/start-windows.bat</code></li>
+          <li><span data-i18n="s3mac">macOS / Linux: buka Terminal di folder itu, lalu</span> <code>sh start-mac-linux.sh</code></li>
+        </ul>
+      </li>
+      <li data-i18n="s4">Biarkan jendela helper terbuka, lalu klik <b>Periksa lagi</b>.</li>
+    </ol>
+    <button id="recheck" class="ghost" data-i18n="recheck">Periksa lagi</button>
+    <p class="small muted" data-i18n="safari">Kalau sudah berjalan tapi tetap tidak terhubung (biasanya di Safari), buka <a href="http://127.0.0.1:8899/" target="_blank" rel="noopener">http://127.0.0.1:8899</a>. Helper juga menyajikan halaman ini secara lokal.</p>
+    <p class="small muted" data-i18n="phone">Di HP, helper tidak bisa dijalankan. Gunakan dari laptop atau PC.</p>
+  </section>
+
+  <section class="note-box">
+    <h3 data-i18n="respH">Gunakan dengan bertanggung jawab</h3>
+    <p data-i18n="respP">Unduhin dibuat untuk keperluan belajar. Unduh hanya video milik Anda sendiri, video berlisensi bebas (misalnya Creative Commons), atau video yang pemiliknya izinkan untuk diunduh. Jangan mengunggah ulang atau menjual konten orang lain, dan patuhi ketentuan layanan setiap platform. Video privat atau yang butuh login tidak didukung.</p>
+  </section>
+</main>
+
+<footer class="wrap foot small muted" data-i18n="footer">
+  Unduhin · memakai <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">yt-dlp</a> (sumber terbuka) · semua proses berjalan di komputer Anda.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
